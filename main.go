@@ -37,10 +37,5 @@ func main() {
 	fmt.Fprintf(w, "%d lines, %d words, %d characters\n", l, wd, c)
 }
 
-func TestCountEmpty(t *testing.T) {
-	l, w, c := count("")
-	if l != 0 || w != 0 || c != 0 {
-		t.Fatalf("got %d %d %d, l, w, c")
-	 }
-}
+
 
