@@ -7,3 +7,5 @@ Until now the editors built it by hand on whoever's laptop was nearest, and last
 #Install
 Download the file for your system from the latest release, then run it with a text file:
 quill chapter1.txt
+
+# Added the tests before build and published a second release, v1.0.1, and the run attached the four files again. 
