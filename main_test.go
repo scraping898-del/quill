@@ -19,6 +19,6 @@ func TestCountNoTrailingNewline(t *testing.T) {
 func TestCountEmpty(t *testing.T) {
 	l, w, c := count("")
 	if l != 0 || w != 0 || c != 0 {
-		t.Fatalf("got %d %d %d, l, w, c")
+		t.Fatalf("got %d %d %d", l, w, c)
 	 }
 }
