@@ -1,0 +1,32 @@
+name: release
+on:
+  release:
+    types: [published]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.event.release.tag_name }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version: "1.24"
+      - name: Build the three binaries
+        run: |
+          mkdir dist
+          for t in linux/amd64 darwin/arm64 windows/amd64; do
+            GOOS=${t%/*} GOARCH=${t#*/} go build -ldflags "-X main.version=$TAG" -o dist/quill-${t%/*}-${t#*/} .
+          done
+          mv dist/quill-windows-amd64 dist/quill-windows-amd64.exe
+      - name: Check the Linux binary reports the release tag
+        run: dist/quill-linux-amd64 --version | grep "$TAG"
+      - name: Run the Linux binary on a sample file
+        run: printf 'one two\nthree\n' > sample.txt && dist/quill-linux-amd64 sample.txt | grep "2 lines, 3 words, 14 characters"
+      - name: Write the checksums
+        run: cd dist && sha256sum quill-* > SHA256SUMS
+      - name: Attach the files to the release
+        run: gh release upload "$TAG" dist/* --repo ${{ github.repository }}
